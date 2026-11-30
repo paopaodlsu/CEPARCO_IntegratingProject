@@ -6,12 +6,14 @@
 - Tiu, Kyle
 
 ---
-- [Final Implementation Updates](https://github.com/paopaodlsu/CEPARCO_IntegratingProject#final-implementation-updates)
+- [Final Implementation](https://github.com/paopaodlsu/CEPARCO_IntegratingProject#final-implementation-updates)
 - [Mid-Milestone](https://github.com/paopaodlsu/CEPARCO_IntegratingProject#ceparco-integrating-project-milestone--2-mid-milestone)
 - [Proposal](https://github.com/paopaodlsu/CEPARCO_IntegratingProject#ceparco-integrating-project-milestone--1-proposal--revised-proposal)
 ---
 
-## Final Implementation Updates
+# CEPARCO Integrating Project milestone # 3 (Final Implementation)
+
+## Final Implementation Updates 
 - <p align="justify"> Added a main menu that allows users to select which matrix multiplication implementation(s) to execute.  </p>
 - <p align="justify"> Added a program loop that allows users to enter new matrix dimensions and change their implementation selections without restarting the program.  </p>
 
