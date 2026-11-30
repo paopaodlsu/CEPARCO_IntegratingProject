@@ -1,9 +1,82 @@
-# CEPARCO Integrating Project milestone # 2 (Mid-Milestone)
+# CEPARCO Integrating Project milestone # 3 (Final)
 **Group 5 Members**
 - Hernaez, Raeka Estrelle
 - Liwanag, Ram Miguel
 - Serrano, Paul Rhazzel
 - Tiu, Kyle 
+---
+## Project Specifications
+
+---
+## Program Output and Correctness Check
+The following screenshots show the program execution and correctness verification for each test case.
+
+### Small Matrix
+[insert screenshot of small matrix output here]
+
+### Medium Matrix
+[insert screenshot of medium matrix output here]
+
+### Large Matrix
+[insert screenshot of large matrix output here]
+
+### Rectangular Matrix
+[insert screenshot of rectangular matrix output here]
+
+---
+## Comparative Execution Time
+The following table presents the average execution time of each implementation over 30 runs for different matrix sizes.
+
+|Matrix Size                       |Sequential i-j-k (ms)|Sequential i-k-j (ms)|AVX2 Assembly (ms)|
+|:--------------------------------:|--------------------:|--------------------:|-----------------:|
+|Small ([Insert dimensions])       |[Insert time]        |[Insert time]        |[Insert time]     |
+|Medium ([Insert dimensions])      |[Insert time]        |[Insert time]        |[Insert time]     |
+|Large ([Insert dimensions])       |[Insert time]        |[Insert time]        |[Insert time]     |
+|Rectangular ([Insert dimensions]) |[Insert time]        |[Insert time]        |[Insert time]     |
+
+---
+## Speedup Comparison
+Speedup is calculated by dividing the execution time of a sequential implementation by the execution time of AVX2 Assembly. A speedup greater than 1.00× indicates that AVX2 is faster, while a value below 1.00× indicates that it is slower.
+
+|Matrix Size                       |AVX2 vs. Sequential i-j-k|AVX2 vs. Sequential i-k-j|
+|:--------------------------------:|------------------------:|------------------------:|
+|Small ([Insert dimensions])       |[Insert speedup]         |[Insert speedup]         |
+|Medium ([Insert dimensions])      |[Insert speedup]         |[Insert speedup]         |
+|Large ([Insert dimensions])       |[Insert speedup]         |[Insert speedup]         |
+|Rectangular ([Insert dimensions]) |[Insert speedup]         |[Insert speedup]         |
+
+---
+## Analysis of Results
+### Execution Time and Speedup
+[insert here]
+
+### Effect of Matrix Size
+[insert here]
+
+### Effect of Loop Ordering
+[insert here]
+
+---
+## Project Experience and Insights
+[insert challenges encountered and insights gained]
+
+---
+## AHA moments
+[insert aha moments]
+
+---
+## Final Project Demo
+Video Link: [insert link here]
+
+## AI Declaration
+[insert ai decla]
+
+<br>
+<br>
+<br>
+
+***
+# CEPARCO Integrating Project milestone # 2 (Mid-Milestone)
 ---
 ## Things to keep in mind for the final milestone
 - DEPENDING ON THE COMPUTER, it was observed that withsmaller matrix sizes (ex. input of 2, 3, 3, 4) The Sequential implementations run significantly faster than the AVX2 implementation, but larger matrix sizes (ex. input of 512, 512, 512, 512) The AVX2 runs significantly faster than the Sequential implementations.
