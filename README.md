@@ -6,7 +6,7 @@
 - Tiu, Kyle
 
 ---
-- [Final Implementation](https://github.com/paopaodlsu/CEPARCO_IntegratingProject#final-implementation-updates)
+- [Final Implementation](https://github.com/paopaodlsu/CEPARCO_IntegratingProject/blob/main/README.md#ceparco-integrating-project-milestone--3-final-implementation)
 - [Mid-Milestone](https://github.com/paopaodlsu/CEPARCO_IntegratingProject#ceparco-integrating-project-milestone--2-mid-milestone)
 - [Proposal](https://github.com/paopaodlsu/CEPARCO_IntegratingProject#ceparco-integrating-project-milestone--1-proposal--revised-proposal)
 ---
