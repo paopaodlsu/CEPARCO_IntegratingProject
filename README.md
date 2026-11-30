@@ -21,9 +21,9 @@
 ### Matrix Multiplication Implementations
 
 The program includes three implementations:
-* Sequential i-j-k - Uses nested loops in the order of i, j, and k.
-* Sequential i-k-j - Uses nested loops in the order of i, k, and j.
-* <p align="justify">AVX2 Assembly - Uses AVX2 SIMD instructions and 256-bit YMM registers to process eight single-precision floating-point values simultaneously. Remaining columns that cannot be processed in groups of eight are handled using scalar operations. </p>
+* <p align="justify"> *Sequential i-j-k* - Uses nested loops in the order of i, j, and k. </p>
+* <p align="justify"> *Sequential i-k-j* - Uses nested loops in the order of i, k, and j. </p>
+* <p align="justify"> *AVX2 Assembly* - Uses AVX2 SIMD instructions and 256-bit YMM registers to process eight single-precision floating-point values simultaneously. Remaining columns that cannot be processed in groups of eight are handled using scalar operations. </p>
 
 ### Program Output
 * Displays the input matrices and the resulting matrix.
