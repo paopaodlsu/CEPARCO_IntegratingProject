@@ -98,6 +98,10 @@
 ### Effect of Matrix Shape and Dimensions
 [insert here]
 
+### AVX2 Remainder Handling
+
+<p align="justify"> The non-multiple-of-8 test cases were included to check how the AVX2 implementation handles output columns that do not fit into complete groups of eight. For example, a matrix with 63 output columns can process 56 columns using seven groups of eight SIMD values. The remaining seven columns are then handled using scalar operations. Although these cases still showed a performance improvement over both sequential implementations, their speedups were lower than some of the other medium and large test cases. This is expected because part of the computation is handled using scalar operations instead of SIMD. </p>
+
 ---
 ## Project Experience and Insights
 [insert challenges encountered and insights gained]
@@ -113,11 +117,11 @@ Video Link: [insert link here]
 ## Source Code
 The following section provides a brief description of each source code file used in the project.
 
-* main.c – Handles user input, matrix generation, program execution, and output.
-* matrix.c – Contains matrix-related operations.
-* matrix.h – Contains matrix declarations and definitions.
-* multiply.c – Contains the sequential matrix multiplication implementations.
-* avx2.asm – Contains the AVX2 assembly implementation.
+* `main.c` – Handles user input, matrix generation, program execution, and output.
+* `matrix.c` – Contains matrix-related operations.
+* `matrix.h` – Contains matrix declarations and definitions.
+* `multiply.c` – Contains the sequential matrix multiplication implementations.
+* `avx2.asm` – Contains the AVX2 assembly implementation.
 
 ## AI Declaration
 [insert ai decla]
