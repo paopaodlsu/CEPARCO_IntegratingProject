@@ -5,12 +5,13 @@
 - Serrano, Paul Rhazzel
 - Tiu, Kyle 
 ---
-## Updates (final implementations):
+## Updates (final implementations)
 - [insert here]
 - [insert here]
 
 ---
 ## Project Specifications
+[insert specs here]
 
 ---
 ## Program Output and Correctness Check
