@@ -27,22 +27,22 @@ The following screenshots show the program execution and correctness verificatio
 ## Comparative Execution Time
 The following table presents the average execution time of each implementation over 30 runs for different matrix sizes.
 
-|Matrix Size                       |Sequential i-j-k (ms)|Sequential i-k-j (ms)|AVX2 Assembly (ms)|
-|:--------------------------------:|--------------------:|--------------------:|-----------------:|
-|Small ([Insert dimensions])       |[Insert time]        |[Insert time]        |[Insert time]     |
-|Medium ([Insert dimensions])      |[Insert time]        |[Insert time]        |[Insert time]     |
-|Large ([Insert dimensions])       |[Insert time]        |[Insert time]        |[Insert time]     |
+|Matrix Size         |Sequential i-j-k (ms)|Sequential i-k-j (ms)|AVX2 Assembly (ms)|
+|:------------------:|--------------------:|--------------------:|-----------------:|
+|Small (4 x 4)       |0.000033 ms          |0.000067 ms          |0.000047 ms       |
+|Medium (64 x 64)    |0.115273 ms          |0.209757 ms          |0.019317 ms       |
+|Large (256 x 256)   |16.248833 ms         |13.891413 ms         |2.254607 ms       |
 |Rectangular ([Insert dimensions]) |[Insert time]        |[Insert time]        |[Insert time]     |
 
 ---
 ## Speedup Comparison
 Speedup is calculated by dividing the execution time of a sequential implementation by the execution time of AVX2 Assembly. A speedup greater than 1.00× indicates that AVX2 is faster, while a value below 1.00× indicates that it is slower.
 
-|Matrix Size                       |AVX2 vs. Sequential i-j-k|AVX2 vs. Sequential i-k-j|
-|:--------------------------------:|------------------------:|------------------------:|
-|Small ([Insert dimensions])       |[Insert speedup]         |[Insert speedup]         |
-|Medium ([Insert dimensions])      |[Insert speedup]         |[Insert speedup]         |
-|Large ([Insert dimensions])       |[Insert speedup]         |[Insert speedup]         |
+|Matrix Size         |AVX2 vs. Sequential i-j-k|AVX2 vs. Sequential i-k-j|
+|:------------------:|------------------------:|------------------------:|
+|Small (4 x 4)       |0.71x                    |1.43x                    |
+|Medium (64 x 64)    |5.97x                    |10.86x                   |
+|Large (256 x 256)   |7.21x                    |6.16x                    |
 |Rectangular ([Insert dimensions]) |[Insert speedup]         |[Insert speedup]         |
 
 ---
