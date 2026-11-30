@@ -51,17 +51,19 @@ The following table presents the average execution time of each implementation o
 |Small             |(4 x 3)      |(3 x 5)      |0.000040 ms          |0.000067 ms          |0.000060 ms       |
 |Medium            |(64 x 48)    |(48 x 80)    |0.105543 ms          |0.201170 ms          |0.018230 ms       |
 |Large             |(256 x 192)  |(192 x 320)  |10.421340 ms         |12.517060 ms         |1.344933 ms       |
+|Non-Multiple-of-8 |(256 x 192)  |(192 x 320)  |10.421340 ms         |12.517060 ms         |1.344933 ms       |
 
 ---
 ## Speedup Comparison
 Speedup is calculated by dividing the execution time of a sequential implementation by the execution time of AVX2 Assembly. A speedup greater than 1.00× indicates that AVX2 is faster, while a value below 1.00× indicates that it is slower.
 
-|Matrix Size         |AVX2 vs. Sequential i-j-k|AVX2 vs. Sequential i-k-j|
-|:------------------:|-------------------------|-------------------------|
-|Small (4 x 4)       |0.71x                    |1.43x                    |
-|Medium (64 x 64)    |5.97x                    |10.86x                   |
-|Large (256 x 256)   |7.21x                    |6.16x                    |
-|Rectangular ([Insert dimensions]) |[Insert speedup]         |[Insert speedup]         |
+### Square Matrix Tests
+|Type              |Matrix Size  |AVX2 vs. Sequential i-j-k|AVX2 vs. Sequential i-k-j|
+|:----------------:|:-----------:|-------------------------|-------------------------|
+|Small             |(4 x 4)      |0.71x                    |1.43x                    |
+|Medium            |(64 x 64)    |5.97x                    |10.86x                   |
+|Large             |(256 x 256)  |7.21x                    |6.16x                    |
+|Non-Multiple-of-8 |()           |[Insert speedup]         |[Insert speedup]         |
 
 ---
 ## Analysis of Results
