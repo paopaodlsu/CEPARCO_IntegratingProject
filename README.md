@@ -16,7 +16,7 @@
 
 ---
 ## Program Output and Correctness Check
-The following screenshots show the program execution, resulting matrices, performance comparisons, and correctness verification for the different test cases.
+<p align="justify"> The following screenshots show the program execution, resulting matrices, performance comparisons, and correctness verification for the different test cases. </p>
 
 ### Square Matrix Tests
 ### Small Square Matrix (4 x 4)
@@ -46,7 +46,7 @@ The following screenshots show the program execution, resulting matrices, perfor
 
 ---
 ## Comparative Execution Time
-The following tables present the average execution time of each implementation over 30 runs for different square and rectangular matrix dimensions.
+<p align="justify"> The following tables present the average execution time of each implementation over 30 runs for different square and rectangular matrix dimensions. </p>
 
 ### Square Matrix Tests
 |Type              |Matrix Size  |Sequential i-j-k (ms)|Sequential i-k-j (ms)|AVX2 Assembly (ms)|
@@ -66,7 +66,7 @@ The following tables present the average execution time of each implementation o
 
 ---
 ## Speedup Comparison
-Speedup is calculated by dividing the execution time of a sequential implementation by the execution time of AVX2 Assembly. A speedup greater than 1.00× indicates that AVX2 is faster, while a value below 1.00× indicates that it is slower.
+<p align="justify"> Speedup is calculated by dividing the execution time of a sequential implementation by the execution time of AVX2 Assembly. A speedup greater than 1.00× indicates that AVX2 is faster, while a value below 1.00× indicates that it is slower. </p>
 
 ### Square Matrix Tests
 |Type              |Matrix Size  |AVX2 vs. Sequential i-j-k|AVX2 vs. Sequential i-k-j|
