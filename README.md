@@ -1,4 +1,4 @@
-# CEPARCO Integrating Project milestone # 3 (Final): SIMD-BASED AVX2 MATRIX MULTIPLICATION **`PERFORMANCE`**
+# CEPARCO Integrating Project: SIMD-BASED AVX2 MATRIX MULTIPLICATION **`PERFORMANCE`**
 **Group 5 Members**
 - Hernaez, Raeka Estrelle
 - Liwanag, Ram Miguel
