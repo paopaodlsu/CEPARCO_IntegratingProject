@@ -124,11 +124,14 @@ The program includes three implementations:
 
 ---
 ## Project Experience and Insights
-[insert challenges encountered and insights gained]
+<p align="justify"> For this integrating project, we implemented and compared two sequential C matrix multiplication methods, using i-j-k and i-k-j loop orders, with an AVX2 assembly implementation. We added input validation, matrix generation, result checking, execution-time measurement, and a menu for selecting an implementation and run count. We also updated the AVX2 routine to accumulate output values in YMM registers across the shared dimension and handle leftover columns with scalar operations.
 
+  Our tests showed that performance depends on the workload. AVX2 was slower for very small matrices, where loop and function-call overhead can outweigh the benefit of processing eight values at once. It was faster for most of our medium and large test cases. The C loop orders also performed differently depending on the matrix dimensions, illustrating how memory-access patterns affect execution time. For AVX2, the output width determines how many columns can be processed in groups of eight; any remaining columns are handled with scalar operations. </p>
 ---
 ## AHA moments
-[insert aha moments]
+- SIMD does not guarantee faster execution time for every input size. Small matrices may not provide enough work to offset the overhead.
+- Changing the loop order changes memory-access patterns and can change performance.
+- Only the output width determines the AVX2 remainder. It is Matrix B’s column count. Other dimensions can be nonmultiples of eight without creating leftover output columns.
 
 ---
 ## Final Project Demo
@@ -144,7 +147,7 @@ The following section provides a brief description of each source code file used
 * `avx2.asm` – Contains the AVX2 assembly implementation.
 
 ## AI Declaration
-[insert ai decla]
+ChatGPT and Claude were used to help develop test cases that demonstrate differences in execution time and performance across matrix sizes and implementations.
 
 <br>
 <br>
