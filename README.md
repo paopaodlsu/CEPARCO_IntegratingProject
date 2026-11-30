@@ -11,14 +11,14 @@
 ## Program Output and Correctness Check
 The following screenshots show the program execution and correctness verification for each test case.
 
-### Small Matrix
-[insert screenshot of small matrix output here]
+### Small Matrix (4 x 4)
+<img width="497" height="890" alt="image" src="https://github.com/user-attachments/assets/88bee945-df08-41aa-b535-8c0d21714106" />
 
-### Medium Matrix
-[insert screenshot of medium matrix output here]
+### Medium Matrix (64 x 64)
+<img width="500" height="900" alt="image" src="https://github.com/user-attachments/assets/e8c77867-ec8f-4d4a-af87-35542902d830" />
 
-### Large Matrix
-[insert screenshot of large matrix output here]
+### Large Matrix (256 x 256)
+<img width="514" height="900" alt="image" src="https://github.com/user-attachments/assets/1e4fd40f-5c15-4cfe-a3f5-8be71db94c94" />
 
 ### Rectangular Matrix
 [insert screenshot of rectangular matrix output here]
