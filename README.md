@@ -5,7 +5,7 @@
 - Serrano, Paul Rhazzel
 - Tiu, Kyle 
 ---
-## Updates (final implementations)
+## Final Implementation Updates
 - [insert here]
 - [insert here]
 
@@ -45,7 +45,7 @@ The following screenshots show the program execution, resulting matrices, perfor
 
 ---
 ## Comparative Execution Time
-The following table presents the average execution time of each implementation over 30 runs for different matrix sizes.
+The following tables present the average execution time of each implementation over 30 runs for different square and rectangular matrix dimensions.
 
 ### Square Matrix Tests
 |Type              |Matrix Size  |Sequential i-j-k (ms)|Sequential i-k-j (ms)|AVX2 Assembly (ms)|
@@ -82,6 +82,7 @@ Speedup is calculated by dividing the execution time of a sequential implementat
 |Medium            |(64 x 48)    |(48 x 80)    |5.79x                    |11.04x                   |
 |Large             |(256 x 192)  |(192 x 320)  |7.75x                    |9.31x                    |
 |Non-Multiple-of-8 |(64 x 48)    |(48 x 63)    |1.74x                    |2.58x                    |
+
 ---
 ## Analysis of Results
 ### Execution Time and Speedup
@@ -91,6 +92,9 @@ Speedup is calculated by dividing the execution time of a sequential implementat
 [insert here]
 
 ### Effect of Loop Ordering
+[insert here]
+
+### Effect of Matrix Shape and Dimensions
 [insert here]
 
 ---
@@ -104,6 +108,15 @@ Speedup is calculated by dividing the execution time of a sequential implementat
 ---
 ## Final Project Demo
 Video Link: [insert link here]
+
+## Source Code
+The following section provides a brief description of each source code file used in the project.
+
+* main.c – Handles user input, matrix generation, program execution, and output.
+* matrix.c – Contains matrix-related operations.
+* matrix.h – Contains matrix declarations and definitions.
+* multiply.c – Contains the sequential matrix multiplication implementations.
+* avx2.asm – Contains the AVX2 assembly implementation.
 
 ## AI Declaration
 [insert ai decla]
