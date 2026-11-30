@@ -9,8 +9,9 @@
 
 ---
 ## Program Output and Correctness Check
-The following screenshots show the program execution and correctness verification for each test case.
+The following screenshots show the program execution, resulting matrices, performance comparisons, and correctness verification for the different test cases.
 
+### Square Matrix Tests
 ### Small Matrix (4 x 4)
 <img width="497" height="890" alt="image" src="https://github.com/user-attachments/assets/88bee945-df08-41aa-b535-8c0d21714106" />
 
@@ -20,19 +21,36 @@ The following screenshots show the program execution and correctness verificatio
 ### Large Matrix (256 x 256)
 <img width="514" height="900" alt="image" src="https://github.com/user-attachments/assets/1e4fd40f-5c15-4cfe-a3f5-8be71db94c94" />
 
-### Rectangular Matrix
-[insert screenshot of rectangular matrix output here]
+### Non-Multiple-of-8 Matrix
+
+### Rectangular Matrix Tests
+### Small Rectangular Matrix
+<img width="490" height="900" alt="image" src="https://github.com/user-attachments/assets/342771a4-0ea8-4a04-b85c-5202681995d5" />
+
+### Medium Rectangular Matrix
+<img width="508" height="957" alt="image" src="https://github.com/user-attachments/assets/17521c8b-61fb-47a9-9b02-b5ef98198b70" />
+
+### Large Rectangular Matrix
+<img width="514" height="957" alt="image" src="https://github.com/user-attachments/assets/c726f8dc-11db-47cf-afa2-2a8973360246" />
 
 ---
 ## Comparative Execution Time
 The following table presents the average execution time of each implementation over 30 runs for different matrix sizes.
 
-|Matrix Size         |Sequential i-j-k (ms)|Sequential i-k-j (ms)|AVX2 Assembly (ms)|
-|:------------------:|---------------------|---------------------|------------------|
-|Small (4 x 4)       |0.000033 ms          |0.000067 ms          |0.000047 ms       |
-|Medium (64 x 64)    |0.115273 ms          |0.209757 ms          |0.019317 ms       |
-|Large (256 x 256)   |16.248833 ms         |13.891413 ms         |2.254607 ms       |
-|Rectangular ([Insert dimensions]) |[Insert time]        |[Insert time]        |[Insert time]     |
+### Square Matrix Tests
+|Type              |Matrix Size  |Sequential i-j-k (ms)|Sequential i-k-j (ms)|AVX2 Assembly (ms)|
+|:----------------:|:-----------:|---------------------|---------------------|------------------|
+|Small             |(4 x 4)      |0.000033 ms          |0.000067 ms          |0.000047 ms       |
+|Medium            |(64 x 64)    |0.115273 ms          |0.209757 ms          |0.019317 ms       |
+|Large             |(256 x 256)  |16.248833 ms         |13.891413 ms         |2.254607 ms       |
+|Non-Multiple-of-8 |(63 x 63)    |0.136027 ms          |0.247760 ms          |0.066187 ms       |
+
+### Rectangular Matrix Tests
+|Type              |Matrix Size A|Matrix Size B|Sequential i-j-k (ms)|Sequential i-k-j (ms)|AVX2 Assembly (ms)|
+|:----------------:|:-----------:|:-----------:|---------------------|---------------------|------------------|
+|Small             |(4 x 3)      |(3 x 5)      |0.000040 ms          |0.000067 ms          |0.000060 ms       |
+|Medium            |(64 x 48)    |(48 x 80)    |0.105543 ms          |0.201170 ms          |0.018230 ms       |
+|Large             |(256 x 192)  |(192 x 320)  |10.421340 ms         |12.517060 ms         |1.344933 ms       |
 
 ---
 ## Speedup Comparison
