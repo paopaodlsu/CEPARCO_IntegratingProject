@@ -135,7 +135,7 @@ The program includes three implementations:
 
 ---
 ## Final Project Demo
-Video Link: [insert link here]
+### [Final Project Demo Video](https://drive.google.com/file/d/1WiSxwmkvOGEqNuPiPg-_bNs8YZqKGa_a/view?usp=drive_link)
 
 ## Source Code
 The following section provides a brief description of each source code file used in the project.
