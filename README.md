@@ -51,7 +51,7 @@ The following table presents the average execution time of each implementation o
 |Small             |(4 x 3)      |(3 x 5)      |0.000040 ms          |0.000067 ms          |0.000060 ms       |
 |Medium            |(64 x 48)    |(48 x 80)    |0.105543 ms          |0.201170 ms          |0.018230 ms       |
 |Large             |(256 x 192)  |(192 x 320)  |10.421340 ms         |12.517060 ms         |1.344933 ms       |
-|Non-Multiple-of-8 |(256 x 192)  |(192 x 320)  |10.421340 ms         |12.517060 ms         |1.344933 ms       |
+|Non-Multiple-of-8 |(64 x 48)    |(48 x 63)    |0.097550 ms          |0.144873 ms          |0.056073 ms       |
 
 ---
 ## Speedup Comparison
@@ -63,15 +63,15 @@ Speedup is calculated by dividing the execution time of a sequential implementat
 |Small             |(4 x 4)      |0.71x                    |1.43x                    |
 |Medium            |(64 x 64)    |5.97x                    |10.86x                   |
 |Large             |(256 x 256)  |7.21x                    |6.16x                    |
-|Non-Multiple-of-8 |()           |[Insert speedup]         |[Insert speedup]         |
+|Non-Multiple-of-8 |(63 x 63)    |2.06x                    |3.74x                    |
 
 ### Rectangular Matrix Tests
 |Type              |Matrix A Size|Matrix B Size|AVX2 vs. Sequential i-j-k|AVX2 vs. Sequential i-k-j|
 |:----------------:|:-----------:|:-----------:|-------------------------|-------------------------|
-|Small             |(4 x 3)      |(3 x 5)      |[Insert speedup]         |[Insert speedup]         |
-|Medium            |(64 x 48)    |(48 x 80)    |[Insert speedup]         |[Insert speedup]         |
-|Large             |(256 x 192)  |(192 x 320)  |[Insert speedup]         |[Insert speedup]         |
-|Non-Multiple-of-8 |()           |()           |[Insert speedup]         |[Insert speedup]         |
+|Small             |(4 x 3)      |(3 x 5)      |0.67x                    |1.11x                    |
+|Medium            |(64 x 48)    |(48 x 80)    |5.79x                    |11.04x                   |
+|Large             |(256 x 192)  |(192 x 320)  |7.75x                    |9.31x                    |
+|Non-Multiple-of-8 |(64 x 48)    |(48 x 63)    |1.74x                    |2.58x                    |
 ---
 ## Analysis of Results
 ### Execution Time and Speedup
