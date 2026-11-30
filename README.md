@@ -46,7 +46,7 @@ The following table presents the average execution time of each implementation o
 |Non-Multiple-of-8 |(63 x 63)    |0.136027 ms          |0.247760 ms          |0.066187 ms       |
 
 ### Rectangular Matrix Tests
-|Type              |Matrix Size A|Matrix Size B|Sequential i-j-k (ms)|Sequential i-k-j (ms)|AVX2 Assembly (ms)|
+|Type              |Matrix A Size|Matrix B Size|Sequential i-j-k (ms)|Sequential i-k-j (ms)|AVX2 Assembly (ms)|
 |:----------------:|:-----------:|:-----------:|---------------------|---------------------|------------------|
 |Small             |(4 x 3)      |(3 x 5)      |0.000040 ms          |0.000067 ms          |0.000060 ms       |
 |Medium            |(64 x 48)    |(48 x 80)    |0.105543 ms          |0.201170 ms          |0.018230 ms       |
@@ -65,6 +65,13 @@ Speedup is calculated by dividing the execution time of a sequential implementat
 |Large             |(256 x 256)  |7.21x                    |6.16x                    |
 |Non-Multiple-of-8 |()           |[Insert speedup]         |[Insert speedup]         |
 
+### Rectangular Matrix Tests
+|Type              |Matrix A Size|Matrix B Size|AVX2 vs. Sequential i-j-k|AVX2 vs. Sequential i-k-j|
+|:----------------:|:-----------:|:-----------:|-------------------------|-------------------------|
+|Small             |(4 x 3)      |(3 x 5)      |[Insert speedup]         |[Insert speedup]         |
+|Medium            |(64 x 48)    |(48 x 80)    |[Insert speedup]         |[Insert speedup]         |
+|Large             |(256 x 192)  |(192 x 320)  |[Insert speedup]         |[Insert speedup]         |
+|Non-Multiple-of-8 |()           |()           |[Insert speedup]         |[Insert speedup]         |
 ---
 ## Analysis of Results
 ### Execution Time and Speedup
