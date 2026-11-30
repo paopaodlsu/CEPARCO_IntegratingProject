@@ -5,6 +5,11 @@
 - Serrano, Paul Rhazzel
 - Tiu, Kyle 
 ---
+## Updates (final implementations):
+- [insert here]
+- [insert here]
+
+---
 ## Project Specifications
 
 ---
