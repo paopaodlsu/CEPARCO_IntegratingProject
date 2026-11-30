@@ -103,16 +103,16 @@ The program includes three implementations:
 ---
 ## Analysis of Results
 ### Execution Time and Speedup
-[insert here]
+Generally, the AVX2 assembly implementation is faster than both sequential C versions due to its ability to process eight single-precision floating-point elements in parallel at each vector step. For the 64 × 64 square matrix, AVX2 averages 0.019317 ms, compared with 0.115273 ms for sequential i-j-k (5.97× speedup) and 0.209757 ms for sequential i-k-j (10.86× speedup). For the 256 × 256 square matrix, AVX2 averages 2.254607 ms, while i-j-k takes 16.248833 ms (7.21× speedup) and i-k-j takes 13.891413 ms (6.16× speedup). Rectangular matrices show a similar pattern: AVX2 is 5.79× (vs. i-j-k) and 11.04× (vs. i-k-j) faster on the 64 × 48 by 48 × 80 test, and 7.75× (vs. i-j-k) and 9.31× (vs. i-k-j) faster on the 256 × 192 by 192 × 320 test. Very small cases are the exception to this rule: based on the 4 × 4 (0.71× vs. i-j-k) and 4 × 3 by 3 × 5 (0.67× vs. i-j-k) tests, the AVX2 are noticeably slower, most likely due to the vector setup and loop overhead outweighing the benefits of parallel processing.
 
 ### Effect of Matrix Size
-[insert here]
+As matrix dimensions grow, the balance shifts from setup overhead toward useful parallel work, giving AVX2 more operations over which to spread its fixed costs. For tiny workloads such as 4 × 4, execution takes only tens of thousands of a millisecond (0.000033 ms to 0.000067 ms), causing even the most insignificant loop and register setup costs to have an impact on the i-j-k implementation being just as fast or faster than the AVX2 implementation. At medium (64 × 64) and large (256 × 256) sizes, floating-point multiplications and additions grow cubically, and AVX2’s eight-wide SIMD execution becomes much more efficient. Larger working sets also increase execution times for every implementation, since more elements have to be traversed in memory. Scenarios where the dimensions are not multiples of eight, such as 63 × 63, show lower speedups than 64 × 64 since the remaining columns must be handled one at a time instead of in full eight-lane vectors.
 
 ### Effect of Loop Ordering
-[insert here]
+The order of the loops affects how the program accesses data in memory, which can also have an effect on the implementation’s speed. In the majority of the test cases, sequential i-j-k performed better than sequential i-k-j, as seen in the 64 × 64 (0.115273 ms vs. 0.209757 ms), 63 × 63 (0.136027 ms vs. 0.247760 ms), 64 × 48 by 48 × 80 (0.105543 ms vs. 0.201170 ms), and 256 × 192 by 192 × 320 (10.421340 ms vs. 12.517060 ms) matrices. However, the 256 × 256 matrix showed the opposite result, with sequential i-k-j finishing faster at 13.891413 ms compared to 16.248833 ms for i-j-k. This shows that changing the matrix dimensions can affect which loop order performs better because of differences in memory access and cache usage.
 
 ### Effect of Matrix Shape and Dimensions
-[insert here]
+The shape and dimensions of a matrix also affect how efficiently AVX2 can process data. Matrices with column counts divisible by eight generally perform better as AVX2 can process eight elements at a time without leaving unused SIMD lanes. As an example, the 256 × 192 by 192 × 320 matrix achieved speedups of 7.75× against i-j-k and 9.31× against i-k-j while matrices with column counts that are not divisible by eight, such as the 63 × 63 and 64 × 48 by 48 × 63 cases, achieved only 1.74× vs. i-j-k and 2.58× vs. i-k-j due to the remaining elements being  processed separately instead of using a full vector operation. Overall, these results show that matrix dimensions and alignment play an important role in AVX2 performance, with wider and properly aligned columns allowing the processor to make better use of SIMD instructions.
 
 ### AVX2 Remainder Handling
 
