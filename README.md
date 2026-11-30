@@ -4,10 +4,11 @@
 - Liwanag, Ram Miguel
 - Serrano, Paul Rhazzel
 - Tiu, Kyle 
+
 ---
 ## Final Implementation Updates
-- [insert here]
-- [insert here]
+- <p align="justify"> Added a main menu that allows users to select which matrix multiplication implementation(s) to execute.  </p>
+- <p align="justify"> Added a program loop that allows users to enter new matrix dimensions and change their implementation selections without restarting the program.  </p>
 
 ---
 ## Project Specifications
