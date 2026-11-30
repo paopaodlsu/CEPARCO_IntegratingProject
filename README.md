@@ -12,8 +12,24 @@
 
 ---
 ## Project Specifications
-[insert specs here]
+### Matrix Input
+* The program accepts two matrices, A and B, with dimensions entered by the user.
+* Both matrices are populated with randomly generated single-precision floating-point values.
+* Matrix multiplication requires the number of columns of A to match the number of rows of B.
+* The program supports both square and rectangular matrices.
 
+### Matrix Multiplication Implementations
+
+The program includes three implementations:
+* Sequential i-j-k – Uses nested loops in the order of i, j, and k.
+* Sequential i-k-j – Uses nested loops in the order of i, k, and j.
+* AVX2 Assembly – Uses AVX2 SIMD instructions and 256-bit YMM registers to process eight single-precision floating-point values simultaneously. Remaining columns that cannot be processed in groups of eight are handled using scalar operations.
+
+### Program Output
+* Displays the input matrices and the resulting matrix.
+* Shows the execution time of each implementation.
+* Calculates the AVX2 speedup compared with both sequential implementations.
+  
 ---
 ## Program Output and Correctness Check
 <p align="justify"> The following screenshots show the program execution, resulting matrices, performance comparisons, and correctness verification for the different test cases. </p>
