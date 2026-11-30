@@ -12,16 +12,17 @@
 The following screenshots show the program execution, resulting matrices, performance comparisons, and correctness verification for the different test cases.
 
 ### Square Matrix Tests
-### Small Matrix (4 x 4)
+### Small Square Matrix (4 x 4)
 <img width="497" height="890" alt="image" src="https://github.com/user-attachments/assets/88bee945-df08-41aa-b535-8c0d21714106" />
 
-### Medium Matrix (64 x 64)
+### Medium Square Matrix (64 x 64)
 <img width="500" height="900" alt="image" src="https://github.com/user-attachments/assets/e8c77867-ec8f-4d4a-af87-35542902d830" />
 
-### Large Matrix (256 x 256)
+### Large Square Matrix (256 x 256)
 <img width="514" height="900" alt="image" src="https://github.com/user-attachments/assets/1e4fd40f-5c15-4cfe-a3f5-8be71db94c94" />
 
-### Non-Multiple-of-8 Matrix
+### Non-Multiple-of-8 Square Matrix
+<img width="513" height="954" alt="image" src="https://github.com/user-attachments/assets/e8b20ec7-de2b-4ac4-a0e4-a52d24bdab15" />
 
 ### Rectangular Matrix Tests
 ### Small Rectangular Matrix
@@ -32,6 +33,9 @@ The following screenshots show the program execution, resulting matrices, perfor
 
 ### Large Rectangular Matrix
 <img width="514" height="957" alt="image" src="https://github.com/user-attachments/assets/c726f8dc-11db-47cf-afa2-2a8973360246" />
+
+### Non-Multiple-of-8 Rectangular Matrix
+<img width="514" height="954" alt="image" src="https://github.com/user-attachments/assets/69a158d1-4fef-46ed-819b-06b6ae794b8b" />
 
 ---
 ## Comparative Execution Time
