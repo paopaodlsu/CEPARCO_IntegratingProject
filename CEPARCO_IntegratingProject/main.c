@@ -125,24 +125,30 @@ static int askRestart(int *restart)
 {
     char input[inputBufferSize];
     char *choice;
+    size_t choiceLength;
     int inputStatus;
 
     for (;;) {
-        inputStatus = readInputLine(
-            "\nWould you like to re-enter dimensions and run again? "
-            "(Y=restart, N=exit): ",
-            input, sizeof(input));
+        puts("\nWOULD YOU LIKE TO ENTER DIMENSIONS AGAIN?");
+        puts("[Y] Restart");
+        puts("[N] Go back");
+        inputStatus = readInputLine("ENTER CHOICE: ", input, sizeof(input));
         if (inputStatus == 0) {
             return 0;
         }
         if (inputStatus < 0) {
-            puts("Please enter Y to restart or N to exit.");
+            puts("Input is too long. Enter Y to Restart or N to Go back.");
             continue;
         }
 
         choice = input;
         while (isspace((unsigned char)*choice)) {
             ++choice;
+        }
+        choiceLength = strlen(choice);
+        while (choiceLength > 0 &&
+               isspace((unsigned char)choice[choiceLength - 1])) {
+            choice[--choiceLength] = '\0';
         }
 
         if ((*choice == 'Y' || *choice == 'y') && choice[1] == '\0') {
@@ -154,84 +160,78 @@ static int askRestart(int *restart)
             return 1;
         }
 
-        puts("Please enter Y to restart or N to exit.");
+        puts("Invalid choice. Enter Y to Restart or N to Go back.");
     }
 }
-
 static double averageMultiplicationTime(
     MatrixMultiplyFunction multiply,
     const Matrix *a,
     const Matrix *b,
     Matrix *c,
-    const LARGE_INTEGER *frequency
+    const LARGE_INTEGER *frequency,
+    size_t repetitions
 )
 {
     LARGE_INTEGER start;
     LARGE_INTEGER end;
-    size_t batchRepetitions = multiplicationRepetitions;
-    size_t repetitionCount = 0;
     size_t repetition;
-    double elapsedSeconds;
-    double estimatedTotalRepetitions;
-    double estimatedRemainingRepetitions;
 
-    if (frequency == NULL || frequency->QuadPart <= 0 ||
+    if (frequency == NULL || frequency->QuadPart <= 0 || repetitions == 0 ||
         !QueryPerformanceCounter(&start)) {
         return -1.0;
     }
 
-    for (;;) {
-        if (batchRepetitions > SIZE_MAX - repetitionCount) {
-            return -1.0;
-        }
-
-        for (repetition = 0; repetition < batchRepetitions; ++repetition) {
-            multiply(a, b, c);
-        }
-        repetitionCount += batchRepetitions;
-
-        if (!QueryPerformanceCounter(&end)) {
-            return -1.0;
-        }
-
-        elapsedSeconds = (double)(end.QuadPart - start.QuadPart) /
-                          (double)frequency->QuadPart;
-        if (elapsedSeconds >= minimumTimingSeconds) {
-            break;
-        }
-
-        if (elapsedSeconds <= 0.0) {
-            if (batchRepetitions >= maxRepetitionsPerTimingBatch) {
-                return -1.0;
-            }
-            if (batchRepetitions > maxRepetitionsPerTimingBatch / 2) {
-                batchRepetitions = maxRepetitionsPerTimingBatch;
-            } else {
-                batchRepetitions *= 2;
-            }
-        } else {
-            estimatedTotalRepetitions =
-                (double)repetitionCount * minimumTimingSeconds /
-                elapsedSeconds;
-            estimatedRemainingRepetitions =
-                estimatedTotalRepetitions - (double)repetitionCount;
-
-            if (estimatedRemainingRepetitions >=
-                (double)maxRepetitionsPerTimingBatch) {
-                batchRepetitions = maxRepetitionsPerTimingBatch;
-            } else if (estimatedRemainingRepetitions <
-                       (double)multiplicationRepetitions) {
-                batchRepetitions = multiplicationRepetitions;
-            } else {
-                batchRepetitions =
-                    (size_t)estimatedRemainingRepetitions + 1;
-            }
-        }
+    for (repetition = 0; repetition < repetitions; ++repetition) {
+        multiply(a, b, c);
     }
 
-    return elapsedSeconds / (double)repetitionCount;
+    if (!QueryPerformanceCounter(&end)) {
+        return -1.0;
+        }
+
+    return ((double)(end.QuadPart - start.QuadPart) /
+            (double)frequency->QuadPart) / (double)repetitions;
 }
 
+static int readMenuChoice(const char *prompt, int maxChoice, int *choice)
+{
+    char input[inputBufferSize];
+    char *start;
+    char *end;
+    long parsedValue;
+    int inputStatus;
+
+    for (;;) {
+        inputStatus = readInputLine(prompt, input, sizeof(input));
+        if (inputStatus == 0) {
+            return 0;
+        }
+        if (inputStatus < 0) {
+            puts("Input is too long. Enter one of the listed choices.");
+            continue;
+        }
+
+        start = input;
+        while (isspace((unsigned char)*start)) {
+            ++start;
+        }
+
+        errno = 0;
+        parsedValue = strtol(start, &end, 10);
+        while (isspace((unsigned char)*end)) {
+            ++end;
+        }
+
+        if (start == end || *end != '\0' || errno == ERANGE ||
+            parsedValue < 1 || parsedValue > maxChoice) {
+            printf("Invalid choice. Enter a number from 1 to %d.\n", maxChoice);
+            continue;
+        }
+
+        *choice = (int)parsedValue;
+        return 1;
+    }
+}
 static void printSpeedup(const char *baselineName,
                           double baselineSeconds,
                           double avx2Seconds)
@@ -245,20 +245,22 @@ static void printSpeedup(const char *baselineName,
     }
 }
 
-static int runMatrixSession(void)
+static int runMatrixSession(int implementation, size_t repetitions)
 {
     Matrix a = {0};
     Matrix b = {0};
     Matrix cIjk = {0};
     Matrix cIkj = {0};
     Matrix cAvx2 = {0};
+    Matrix *resultMatrix = NULL;
+    const char *resultName = NULL;
     size_t aRows;
     size_t aCols;
     size_t bRows;
     size_t bCols;
-    double ijkSeconds;
-    double ikjSeconds;
-    double avx2Seconds;
+    double ijkSeconds = -1.0;
+    double ikjSeconds = -1.0;
+    double avx2Seconds = -1.0;
     LARGE_INTEGER timerFrequency;
     int resultsMatch;
     int sessionStatus = sessionError;
@@ -269,9 +271,7 @@ static int runMatrixSession(void)
         goto cleanup;
     }
 
-    printf("\nGROUP 5's AVX2 MATRIX MULTIPLICATION PERFORMANCE\n\n");
-
-    if (!readDimension("ENTER MATRIX A ROWS: ", &aRows) ||
+    if (!readDimension("\nENTER MATRIX A ROWS: ", &aRows) ||
         !readDimension("ENTER MATRIX A COLUMNS: ", &aCols) ||
         !readCompatibleBRows(aCols, &bRows) ||
         !readDimension("ENTER MATRIX B COLUMNS: ", &bCols)) {
@@ -295,54 +295,87 @@ static int runMatrixSession(void)
     matrixPrint("Matrix A", &a);
     matrixPrint("Matrix B", &b);
 
-    ijkSeconds = averageMultiplicationTime(
-        matrixMultiplyIjk, &a, &b, &cIjk, &timerFrequency);
-    ikjSeconds = averageMultiplicationTime(
-        matrixMultiplyIkj, &a, &b, &cIkj, &timerFrequency);
-    avx2Seconds = averageMultiplicationTime(
-        matrixMultiplyAvx2, &a, &b, &cAvx2, &timerFrequency);
+    if (implementation == 1 || implementation == 4) {
+        ijkSeconds = averageMultiplicationTime(
+            matrixMultiplyIjk, &a, &b, &cIjk, &timerFrequency, repetitions);
+    }
+    if (implementation == 2 || implementation == 4) {
+        ikjSeconds = averageMultiplicationTime(
+            matrixMultiplyIkj, &a, &b, &cIkj, &timerFrequency, repetitions);
+    }
+    if (implementation == 3 || implementation == 4) {
+        avx2Seconds = averageMultiplicationTime(
+            matrixMultiplyAvx2, &a, &b, &cAvx2, &timerFrequency, repetitions);
+    }
 
-    if (ijkSeconds < 0.0 || ikjSeconds < 0.0 || avx2Seconds < 0.0) {
+    if (((implementation == 1 || implementation == 4) && ijkSeconds < 0.0) ||
+        ((implementation == 2 || implementation == 4) && ikjSeconds < 0.0) ||
+        ((implementation == 3 || implementation == 4) && avx2Seconds < 0.0)) {
         fprintf(stderr, "The high-resolution performance counter failed.\n");
         goto cleanup;
     }
 
+    if (implementation == 1) {
+        resultMatrix = &cIjk;
+        resultName = "Sequential i-j-k";
+    } else if (implementation == 2) {
+        resultMatrix = &cIkj;
+        resultName = "Sequential i-k-j";
+    } else if (implementation == 3) {
+        resultMatrix = &cAvx2;
+        resultName = "AVX2 Assembly";
+    } else {
+        resultMatrix = &cIjk;
+        resultName = "Matrix C";
+    }
+
     printf("\nRESULTING MATRIX C (A x B)\n\n");
-    matrixPrint("Matrix C", &cIjk);
+    matrixPrint(resultName, resultMatrix);
 
-    printf("\nPERFORMANCE COMPARISON\n\n");
-    printf("Sequential i-j-k Execution Time: %.6f ms\n",
-           ijkSeconds * 1000.0);
-    printf("Sequential i-k-j Execution Time: %.6f ms\n",
-           ikjSeconds * 1000.0);
-    printf("AVX2 Assembly Execution Time:    %.6f ms\n",
-           avx2Seconds * 1000.0);
-    printSpeedup("Sequential i-j-k", ijkSeconds, avx2Seconds);
-    printSpeedup("Sequential i-k-j", ikjSeconds, avx2Seconds);
+    printf("\nPERFORMANCE COMPARISON (%zu run%s)\n\n",
+           repetitions, repetitions == 1 ? "" : "s");
+    if (implementation == 1 || implementation == 4) {
+        printf("Sequential i-j-k Execution Time: %.6f ms\n",
+               ijkSeconds * 1000.0);
+    }
+    if (implementation == 2 || implementation == 4) {
+        printf("Sequential i-k-j Execution Time: %.6f ms\n",
+               ikjSeconds * 1000.0);
+    }
+    if (implementation == 3 || implementation == 4) {
+        printf("AVX2 Assembly Execution Time:    %.6f ms\n",
+               avx2Seconds * 1000.0);
+    }
 
-    resultsMatch =
-        matrixEqualTolerance(&cIjk, &cIkj, correctnessTolerance) &&
-        matrixEqualTolerance(&cIjk, &cAvx2, correctnessTolerance) &&
-        matrixEqualTolerance(&cIkj, &cAvx2, correctnessTolerance);
+    if (implementation == 4) {
+        printSpeedup("Sequential i-j-k", ijkSeconds, avx2Seconds);
+        printSpeedup("Sequential i-k-j", ikjSeconds, avx2Seconds);
 
-    printf("\nCORRECTNESS VERIFICATION\n\n");
-    printf("Sequential i-j-k vs. Sequential i-k-j: %s\n",
-           matrixEqualTolerance(&cIjk, &cIkj,
-                                  correctnessTolerance) ? "PASSED" : "FAILED");
-    printf("Sequential i-j-k vs. AVX2 Assembly:    %s\n",
-           matrixEqualTolerance(&cIjk, &cAvx2,
-                                  correctnessTolerance) ? "PASSED" : "FAILED");
-    printf("Sequential i-k-j vs. AVX2 Assembly:    %s\n",
-           matrixEqualTolerance(&cIkj, &cAvx2,
-                                  correctnessTolerance) ? "PASSED" : "FAILED");
+        resultsMatch =
+            matrixEqualTolerance(&cIjk, &cIkj, correctnessTolerance) &&
+            matrixEqualTolerance(&cIjk, &cAvx2, correctnessTolerance) &&
+            matrixEqualTolerance(&cIkj, &cAvx2, correctnessTolerance);
 
-    if (resultsMatch) {
+        printf("\nCORRECTNESS VERIFICATION\n\n");
+        printf("Sequential i-j-k vs. Sequential i-k-j: %s\n",
+               matrixEqualTolerance(&cIjk, &cIkj,
+                   correctnessTolerance) ? "PASSED" : "FAILED");
+        printf("Sequential i-j-k vs. AVX2 Assembly:    %s\n",
+               matrixEqualTolerance(&cIjk, &cAvx2,
+                   correctnessTolerance) ? "PASSED" : "FAILED");
+        printf("Sequential i-k-j vs. AVX2 Assembly:    %s\n",
+               matrixEqualTolerance(&cIkj, &cAvx2,
+                   correctnessTolerance) ? "PASSED" : "FAILED");
+
+        if (!resultsMatch) {
+            fprintf(stderr, "\nOne or more matrix results do not match.\n");
+            goto cleanup;
+        }
         printf("\nAll results match within the tolerance %.1e.\n",
                (double)correctnessTolerance);
-        sessionStatus = sessionComplete;
-    } else {
-        fprintf(stderr, "\nOne or more matrix results do not match.\n");
     }
+
+    sessionStatus = sessionComplete;
 
 cleanup:
     matrixDestroy(&cAvx2);
@@ -352,31 +385,61 @@ cleanup:
     matrixDestroy(&a);
     return sessionStatus;
 }
-
 int main(void)
 {
-    int restart = 1;
+    int implementation;
+    int runOption;
+    int restart;
     int sessionStatus;
     int exitCode = 0;
+    size_t repetitions;
 
     srand((unsigned int)time(NULL));
 
-    while (restart) {
-        sessionStatus = runMatrixSession();
-        if (sessionStatus == sessionEof) {
+    for (;;) {
+        printf("\nGROUP 5's AVX2 MATRIX MULTIPLICATION PERFORMANCE\n\n");
+        puts("SELECT IMPLEMENTATION");
+        puts("[1] I-J-K Sequential C Implementation");
+        puts("[2] I-K-J Sequential C Implementation");
+        puts("[3] AVX2 Implementation");
+        puts("[4] ALL");
+        puts("[5] Exit");
+        if (!readMenuChoice("ENTER CHOICE: ", 5, &implementation)) {
             break;
         }
-        if (sessionStatus == sessionError) {
-            exitCode = 1;
-        } else {
-            exitCode = 0;
+        if (implementation == 5) {
+            break;
         }
 
-        if (!askRestart(&restart)) {
+        puts("\nSELECT RUN COUNT");
+        puts("[1] Run once");
+        puts("[2] Average 30 runs");
+        if (!readMenuChoice("ENTER CHOICE: ", 2, &runOption)) {
             break;
+        }
+        repetitions = runOption == 1 ? 1 : 30;
+
+        restart = 1;
+        do {
+            sessionStatus = runMatrixSession(implementation, repetitions);
+            if (sessionStatus == sessionEof) {
+                return exitCode;
+            }
+            if (sessionStatus == sessionError) {
+                exitCode = 1;
+                break;
+            }
+            exitCode = 0;
+
+            if (!askRestart(&restart)) {
+                return exitCode;
+            }
+        } while (restart);
+
+        if (!restart) {
+            (void)system("cls");
         }
     }
 
     return exitCode;
 }
-
